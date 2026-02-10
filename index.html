@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Midskin Coffee | Caffeinated Happiness</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="hero" role="banner">
+      <div class="hero__overlay"></div>
+      <nav class="top-nav" aria-label="Primary">
+        <h1>Midskin Coffee</h1>
+        <p class="tagline">Caffeinated Happiness</p>
+      </nav>
+      <section class="hero__content">
+        <h2>Future-forward coffee, brewed around you.</h2>
+        <p>
+          A playful, immersive concept experience demonstrating personalization, AI-powered menuing,
+          gamified loyalty, and extreme accessibility in one storefront.
+        </p>
+      </section>
+    </header>
+
+    <main id="main" class="layout" tabindex="-1">
+      <section class="panel" aria-labelledby="profile-title">
+        <h3 id="profile-title">Hyper-Personalized Profile Engine</h3>
+        <form id="profile-form" class="form-grid">
+          <label>
+            Favorite flavor notes
+            <select id="flavor">
+              <option>Chocolate</option>
+              <option>Nutty</option>
+              <option>Citrus</option>
+              <option>Floral</option>
+              <option>Spiced</option>
+            </select>
+          </label>
+          <label>
+            Typical order size
+            <select id="size">
+              <option>Small</option>
+              <option>Medium</option>
+              <option>Large</option>
+            </select>
+          </label>
+          <label>
+            Consent to location-based boosts
+            <input id="location-consent" type="checkbox" />
+          </label>
+          <label>
+            Current mood
+            <input id="mood" type="text" placeholder="e.g. energetic, calm" />
+          </label>
+          <button type="submit">Generate Dynamic Recommendations</button>
+        </form>
+        <div id="recommendations" class="output" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="sim-title">
+        <h3 id="sim-title">Interactive 3D Coffee Shop Simulator (Lite)</h3>
+        <div class="simulator" role="application" aria-label="Virtual coffee shop simulator">
+          <div class="shop-view" id="shop-view">
+            <div class="spotlight"></div>
+            <p class="sim-text" id="sim-text">You are at the entrance. Use controls to explore.</p>
+          </div>
+          <div class="sim-controls">
+            <button data-spot="entrance">Entrance</button>
+            <button data-spot="menu-wall">Menu Wall</button>
+            <button data-spot="brew-bar">Brew Bar</button>
+            <button data-spot="pickup">Pickup Counter</button>
+            <button id="virtual-order">Order Virtual Coffee</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="ai-menu-title">
+        <h3 id="ai-menu-title">Real-time Menu Optimization with AI</h3>
+        <div class="ai-controls">
+          <label>Weather
+            <select id="weather">
+              <option>Sunny</option>
+              <option>Rainy</option>
+              <option>Cold</option>
+              <option>Windy</option>
+            </select>
+          </label>
+          <label>Time of day
+            <select id="timeofday">
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Evening</option>
+            </select>
+          </label>
+          <label>Social buzz
+            <select id="social-buzz">
+              <option>Latte Art Trending</option>
+              <option>Cold Brew Challenge</option>
+              <option>Decaf Wellness Wave</option>
+            </select>
+          </label>
+          <button id="optimize-menu">Run Optimization</button>
+        </div>
+        <ul id="menu-results" class="output list"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="loyalty-title">
+        <h3 id="loyalty-title">Gamified Loyalty Program</h3>
+        <div class="loyalty-grid">
+          <p><strong>Points:</strong> <span id="points">0</span></p>
+          <p><strong>Badge:</strong> <span id="badge">Bean Novice</span></p>
+          <button id="daily-checkin">Daily Check-in (+10)</button>
+          <button id="coffee-quiz">Coffee Quiz (+25)</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="ar-title">
+        <h3 id="ar-title">Augmented Reality Ordering (Prototype)</h3>
+        <p>
+          Point your phone camera at table markers to reveal floating drinks and tap to add to cart.
+          For this demo: choose a marker below.
+        </p>
+        <div class="chips" id="ar-markers">
+          <button data-ar="table-1">Table 1 Marker</button>
+          <button data-ar="window-seat">Window Seat Marker</button>
+          <button data-ar="patio">Patio Marker</button>
+        </div>
+        <p class="output" id="ar-output"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="chain-title">
+        <h3 id="chain-title">Blockchain-based Order Tracking (Transparent Ledger)</h3>
+        <button id="add-ledger-entry">Mint Order Event</button>
+        <ol id="ledger" class="ledger"></ol>
+      </section>
+
+      <section class="panel" aria-labelledby="access-title">
+        <h3 id="access-title">Multi-Level Accessibility Controls</h3>
+        <div class="access-grid">
+          <button id="font-up">Increase font size</button>
+          <button id="font-down">Decrease font size</button>
+          <button id="toggle-contrast">High contrast mode</button>
+          <button id="tts">Read highlighted section</button>
+        </div>
+        <p class="hint">Tip: click any panel, then press “Read highlighted section”.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="inventory-title">
+        <h3 id="inventory-title">Predictive Inventory Management</h3>
+        <button id="predict-stock">Predict next 7-day bean usage</button>
+        <p id="stock-output" class="output"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="feedback-title">
+        <h3 id="feedback-title">Interactive Customer Feedback Loop</h3>
+        <form id="feedback-form" class="form-grid">
+          <label>
+            Barista name
+            <input id="barista" type="text" placeholder="Who served you?" />
+          </label>
+          <label>
+            Milk foam texture score (1-10)
+            <input id="foam" type="number" min="1" max="10" value="8" />
+          </label>
+          <label>
+            Experience note
+            <textarea id="sentiment" rows="3" placeholder="Tell us what you loved or missed"></textarea>
+          </label>
+          <button type="submit">Analyze sentiment</button>
+        </form>
+        <p class="output" id="feedback-output"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="community-title">
+        <h3 id="community-title">Hyperlocal Community Integration</h3>
+        <button id="load-events">Load neighborhood events</button>
+        <ul id="events" class="list"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="micro-title">
+        <h3 id="micro-title">Microtransaction-based Customization</h3>
+        <p>Add precision upgrades to your cup:</p>
+        <div class="chips">
+          <button data-cost="0.30">Extra foam swirl ($0.30)</button>
+          <button data-cost="0.25">Precise 67°C serve ($0.25)</button>
+          <button data-cost="0.40">Micro-latte art signature ($0.40)</button>
+        </div>
+        <p class="output" id="micro-output">Cart total: $0.00</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Designed as an advanced concept demo for Midskin Coffee — Caffeinated Happiness.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
